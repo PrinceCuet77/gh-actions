@@ -1,0 +1,13 @@
+name: Conditional Workflow
+
+on:
+  push:
+    paths:
+      - 'backend/**' # This workflow will only run when changes are made in the 'backend' directory
+
+jobs:
+  conditional-job-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conditional Step
+        run: echo "This job runs only when changes are made in the 'backend' directory."

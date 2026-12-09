@@ -1,0 +1,13 @@
+name: CRON JOBS Workflow
+
+on:
+  schedule:
+    # - cron: '*/5 * * * *' # Runs every 5 minutes
+    - cron: '0 0 0 0 0' # Runs at midnight on the first day of every month
+
+jobs:
+  cron-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Step
+        run: echo "Hello Prince! It is a cron job workflow!"

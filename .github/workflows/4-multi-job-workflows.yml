@@ -1,0 +1,27 @@
+name: Multi Job Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Workflow Step
+        run: echo "Hello Prince!"
+
+  second-workflow:
+    runs-on: ubuntu-latest
+    needs: [first-workflow]
+    steps:
+      - name: Second Workflow Step
+        run: echo "Hello Prince!"
+
+  third-workflow:
+    runs-on: ubuntu-latest
+    needs: [first-workflow, second-workflow] # This job will only run after both `first-workflow` and `second-workflow` have completed successfully
+    steps:
+      - name: Third Workflow Step
+        run: echo "Hello Prince!"
