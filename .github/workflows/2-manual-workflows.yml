@@ -1,10 +1,10 @@
-name: First Workflow
+name: Manual Workflow
 
 on:
   workflow_dispatch:
 
 jobs:
-  first-workflow:
+  manual-workflow:
     runs-on: ubuntu-latest
     steps:
       - name: First Step
